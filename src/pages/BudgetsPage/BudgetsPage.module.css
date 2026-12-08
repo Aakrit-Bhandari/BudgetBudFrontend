@@ -34,3 +34,141 @@
   align-items: stretch;
   gap: 22px;
 }
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summaryRow {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.summaryEyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+}
+
+.summaryTitle {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.summaryMeta {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  margin: 16px 0 0;
+}
+
+.stats dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.dayHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dayLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+.dayInput {
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-page-raised);
+  color: var(--color-text);
+  color-scheme: dark;
+  font: 500 14px var(--font-body);
+}
+
+.dayList {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dayList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-track);
+  font-size: 14.5px;
+}
+
+.banner {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-coral);
+}
+
+.statusLine {
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.gate {
+  max-width: 560px;
+}
+
+.gateTitle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gateCopy {
+  margin: 10px 0 18px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.emptyPanel {
+  flex: 1 1 360px;
+}
+
+@media (max-width: 800px) {
+  .summaryRow {
+    grid-template-columns: 1fr;
+  }
+}

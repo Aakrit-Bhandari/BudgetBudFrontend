@@ -1,5 +1,6 @@
 import type { Transaction } from '../../types';
 import { formatCurrency } from '../../../../utils/budgetMath';
+import clsx from 'clsx';
 import { Card } from '../../ui/Card/Card';
 import { ShareRing } from '../../ui/ShareRing/ShareRing';
 import styles from './TransactionList.module.css';
@@ -8,9 +9,15 @@ interface TransactionListProps {
   categoryName: string;
   transactions: Transaction[];
   sharePercent?: number;
+  footnote?: string;
 }
 
-export function TransactionList({ categoryName, transactions, sharePercent }: TransactionListProps) {
+export function TransactionList({
+  categoryName,
+  transactions,
+  sharePercent,
+  footnote = 'Latest transactions shown. Sample data for illustration.',
+}: TransactionListProps) {
   return (
     <Card className={styles.transactionCard}>
       <div className={styles.header}>
@@ -30,12 +37,15 @@ export function TransactionList({ categoryName, transactions, sharePercent }: Tr
               <span className={styles.title}>{transaction.title}</span>
               <span className={styles.date}>{transaction.date}</span>
             </div>
-            <span className={styles.amount}>-{formatCurrency(transaction.amount)}</span>
+            <span className={clsx(styles.amount, transaction.type === 'INCOME' && styles.income)}>
+              {transaction.type === 'INCOME' ? '+' : '-'}
+              {formatCurrency(transaction.amount)}
+            </span>
           </li>
         ))}
       </ul>
 
-      <p className={styles.footnote}>Latest transactions shown. Sample data for illustration.</p>
+      <p className={styles.footnote}>{footnote}</p>
     </Card>
   );
 }

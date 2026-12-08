@@ -1,4 +1,4 @@
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import styles from './SectionHeading.module.css';
 
 type EyebrowAccent = 'lime' | 'coral' | 'violet';
@@ -19,8 +19,8 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <header className={classNames(styles.heading, className)}>
-      <p className={classNames(styles.eyebrow, styles[accent])}>{eyebrow}</p>
+    <header className={clsx(styles.heading, className)}>
+      <p className={clsx(styles.eyebrow, styles[accent])}>{eyebrow}</p>
       <h2 className={styles.title}>{title}</h2>
       <p className={styles.description}>{description}</p>
     </header>

@@ -1,5 +1,5 @@
 import type { InputHTMLAttributes } from 'react';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import styles from './TextField.module.css';
 
 interface TrailingAction {
@@ -28,7 +28,7 @@ export function TextField({ id, label, error, trailingAction, className, ...inpu
       <div className={styles.control}>
         <input
           id={id}
-          className={classNames(
+          className={clsx(
             styles.input,
             trailingAction && styles.hasAction,
             error && styles.invalid,

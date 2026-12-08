@@ -1,6 +1,6 @@
 import type { UpcomingFeature } from '../../../landingPage/types';
 import type { StyleWithCssVars } from '../../../../utils/cssVars';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import { Icon } from '../../icons/Icon';
 import styles from './MysteryBox.module.css';
 
@@ -22,7 +22,7 @@ export function MysteryBox({ feature, position, isOpen, onToggle }: MysteryBoxPr
   return (
     <button
       type="button"
-      className={classNames(styles.box, isOpen && styles.openBox)}
+      className={clsx(styles.box, isOpen && styles.openBox)}
       aria-label={accessibleLabel}
       aria-pressed={isOpen}
       onClick={onToggle}

@@ -6,6 +6,12 @@ export function formatCurrency(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
+/** Same as formatCurrency, with a minus sign when the amount is below zero. */
+export function formatSignedCurrency(amount: number): string {
+  if (amount < 0) return `-${formatCurrency(Math.abs(amount))}`;
+  return formatCurrency(amount);
+}
+
 export function getUsagePercent(spent: number, limit: number): number {
   if (limit <= 0) return 0;
   return Math.round((spent / limit) * 100);
@@ -36,7 +42,6 @@ export function getBudgetTotals(budget: Budget) {
   return { limit, spent, percent: getUsagePercent(spent, limit) };
 }
 
-/** A category's share of everything spent in its budget, as a whole percent. */
 export function getCategoryShare(
   category: BudgetCategory,
   budget: Budget,

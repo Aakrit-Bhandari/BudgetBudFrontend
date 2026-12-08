@@ -1,4 +1,5 @@
-import { LOGIN_HASH } from '../../../../hooks/useHashRoute';
+import { useAuth } from '../../../../auth/AuthContext';
+import { BUDGETS_HASH, LOGIN_HASH, REGISTER_HASH } from '../../../../hooks/useHashRoute';
 import { Button } from '../../ui/Button/Button';
 import { Logo } from '../../ui/Logo/Logo';
 import { Container } from '../Container/Container';
@@ -11,6 +12,8 @@ const navigationLinks = [
 ];
 
 export function Navbar() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <Container className={styles.navbarContainer}>
       <nav className={styles.navbar} aria-label="Main">
@@ -25,12 +28,20 @@ export function Navbar() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <Button href={LOGIN_HASH} variant="outline" size="compact">
-            Log in
-          </Button>
-          <Button href="#get-started" size="compact">
-            Get early access
-          </Button>
+          {isAuthenticated ? (
+            <Button href={BUDGETS_HASH} size="compact">
+              Your budgets
+            </Button>
+          ) : (
+            <>
+              <Button href={LOGIN_HASH} variant="outline" size="compact">
+                Log in
+              </Button>
+              <Button href={REGISTER_HASH} size="compact">
+                Create account
+              </Button>
+            </>
+          )}
         </div>
       </nav>
     </Container>

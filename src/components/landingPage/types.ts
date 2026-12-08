@@ -18,6 +18,7 @@ export interface Transaction {
   title: string;
   date: string;
   amount: number;
+  type?: 'INCOME' | 'EXPENSE';
 }
 
 export interface BudgetCategory {

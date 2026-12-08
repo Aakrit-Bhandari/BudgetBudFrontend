@@ -1,5 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import styles from './Button.module.css';
 
 type ButtonVariant = 'primary' | 'outline' | 'dark';
@@ -28,7 +28,7 @@ export type ButtonProps = LinkButtonProps | ActionButtonProps;
 export function Button(props: ButtonProps) {
   const variant = props.variant ?? 'primary';
   const size = props.size ?? 'regular';
-  const buttonClassName = classNames(
+  const buttonClassName = clsx(
     styles.button,
     styles[variant],
     size === 'compact' && styles.compact,

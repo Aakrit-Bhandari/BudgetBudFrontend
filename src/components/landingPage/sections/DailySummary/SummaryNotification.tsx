@@ -1,5 +1,5 @@
 import { sampleSummary } from '../../../landingPage/data/dailySummary';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import { Icon } from '../../icons/Icon';
 import { Card } from '../../ui/Card/Card';
 import { LogoMark } from '../../ui/Logo/Logo';
@@ -25,7 +25,7 @@ export function SummaryNotification() {
           {sampleSummary.rows.map((row) => (
             <div key={row.label} className={styles.row}>
               <dt className={styles.rowLabel}>{row.label}</dt>
-              <dd className={classNames(styles.rowValue, row.isHighlighted && styles.highlightedValue)}>
+              <dd className={clsx(styles.rowValue, row.isHighlighted && styles.highlightedValue)}>
                 {row.value}
               </dd>
             </div>

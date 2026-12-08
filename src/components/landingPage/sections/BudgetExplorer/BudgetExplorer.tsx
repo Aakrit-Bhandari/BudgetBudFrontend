@@ -49,15 +49,17 @@ export function BudgetExplorer() {
       </div>
 
       <div className={styles.panels}>
-        <BudgetSummaryCard
-          budget={budget}
-          selectedCategoryIndex={categoryIndex}
-          onSelectCategory={handleSelectCategory}
-          burstIcons={category.burstIcons}
-          burstId={burst.id}
-          burstOriginY={burst.originY}
-        />
-        <TransactionList categoryName={category.name} transactions={category.transactions} />
+        {budget && (
+          <BudgetSummaryCard
+            budget={budget}
+            selectedCategoryIndex={categoryIndex}
+            onSelectCategory={handleSelectCategory}
+            burstIcons={category?.burstIcons}
+            burstId={burst.id}
+            burstOriginY={burst.originY}
+          />
+        )}
+        {category && <TransactionList categoryName={category.name} transactions={category.transactions} />}
       </div>
     </Section>
   );

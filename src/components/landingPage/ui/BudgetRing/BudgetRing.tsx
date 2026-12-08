@@ -1,5 +1,5 @@
 import styles from './BudgetRing.module.css';
-import type { StyleWithCssVars } from '../../../utils/cssVars';
+import type { StyleWithCssVars } from '../../../../utils/cssVars';
 
 interface BudgetRingProps {
   percent: number;

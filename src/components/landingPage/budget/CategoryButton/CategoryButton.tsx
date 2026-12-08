@@ -6,7 +6,7 @@ import {
   getUsagePercent,
   getUsageTone,
 } from '../../../../utils/budgetMath';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import { ProgressBar } from '../../ui/ProgressBar/ProgressBar';
 import styles from './CategoryButton.module.css';
 
@@ -28,7 +28,7 @@ export function CategoryButton({ category, isSelected, onSelect }: CategoryButto
   return (
     <button
       type="button"
-      className={classNames(styles.categoryButton, isSelected && styles.selectedCategory)}
+      className={clsx(styles.categoryButton, isSelected && styles.selectedCategory)}
       aria-pressed={isSelected}
       onClick={handleClick}
     >

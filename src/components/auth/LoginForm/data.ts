@@ -1,10 +1,19 @@
 export const loginContent = {
+  login: {
     title: 'Welcome back.',
-    subtitle: 'Log in to see where your money went today.',
+    subtitle: 'Log in with the email and password on your account.',
     submitLabel: 'Log in',
-    forgotPasswordLabel: 'Forgot password?',
-    signUpPrompt: 'New to Tally?',
-    signUpLabel: 'Get early access',
-    welcomeMessage: (firstName: string) => `You’re in, ${firstName}. Opening your budgets…`,
-  };
-  
+    pendingLabel: 'Logging in…',
+  },
+  register: {
+    title: 'Create your account.',
+    subtitle: 'Choose a username, email and password. We’ll sign you in straight after.',
+    submitLabel: 'Create account',
+    pendingLabel: 'Creating account…',
+  },
+  forgotPasswordLabel: 'Forgot password?',
+  loginPrompt: 'Already have an account?',
+  loginLabel: 'Log in',
+  signUpPrompt: 'New to BudgetBud?',
+  signUpLabel: 'Create an account',
+};

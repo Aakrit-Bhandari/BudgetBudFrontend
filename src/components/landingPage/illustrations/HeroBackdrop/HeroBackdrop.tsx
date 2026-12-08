@@ -1,4 +1,4 @@
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import styles from './HeroBackdrop.module.css';
 
 /** Faint savings-themed line art behind the hero: piggy bank, coin stack and a growth line. */
@@ -6,7 +6,7 @@ export function HeroBackdrop() {
   return (
     <div className={styles.backdrop} aria-hidden="true">
       <svg
-        className={classNames(styles.piggyOutline, styles.floating)}
+        className={clsx(styles.piggyOutline, styles.floating)}
         width="460"
         height="368"
         viewBox="0 0 200 160"
@@ -31,7 +31,7 @@ export function HeroBackdrop() {
       </svg>
 
       <svg
-        className={classNames(styles.coinStack, styles.floating)}
+        className={clsx(styles.coinStack, styles.floating)}
         width="190"
         height="190"
         viewBox="0 0 100 100"

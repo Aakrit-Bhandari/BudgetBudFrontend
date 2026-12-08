@@ -23,6 +23,10 @@ This repository is the **frontend**, built with React and TypeScript in an [Nx](
 | Login | The sign-in form, inside a round piggy bank with coins and notes falling into it |
 | Budget tracker | Your budgets, categories and transactions in a dark glass theme |
 
+## Design
+
+The landing page design is in [BudgetBud_Landing_Page.pdf](public/BudgetBud_Landing_Page.pdf).
+
 ## Run it
 
 ```sh

@@ -1,5 +1,5 @@
 import type { UsageTone } from '../../../../utils/budgetMath';
-import { classNames } from '../../../../utils/classNames';
+import clsx from 'clsx';
 import styles from './ProgressBar.module.css';
 
 interface ProgressBarProps {
@@ -15,14 +15,14 @@ export function ProgressBar({ percent, tone = 'safe', size = 'regular', label }:
 
   return (
     <div
-      className={classNames(styles.track, size === 'slim' && styles.slim)}
+      className={clsx(styles.track, size === 'slim' && styles.slim)}
       role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={visiblePercent}
     >
-      <div className={classNames(styles.fill, styles[tone])} style={{ width: `${visiblePercent}%` }} />
+      <div className={clsx(styles.fill, styles[tone])} style={{ width: `${visiblePercent}%` }} />
     </div>
   );
 }

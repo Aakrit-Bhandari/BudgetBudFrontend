@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 
-export type AppRoute = 'home' | 'login' | 'budgets';
+export type AppRoute = 'home' | 'login' | 'register' | 'budgets';
 
 /** Link targets. Any other hash (#top, #budgets, ...) shows the landing page. */
 export const LOGIN_HASH = '#/login';
+export const REGISTER_HASH = '#/register';
 export const BUDGETS_HASH = '#/budgets';
 
 function readRoute(): AppRoute {
   switch (window.location.hash) {
     case LOGIN_HASH:
       return 'login';
+    case REGISTER_HASH:
+      return 'register';
     case BUDGETS_HASH:
       return 'budgets';
     default:

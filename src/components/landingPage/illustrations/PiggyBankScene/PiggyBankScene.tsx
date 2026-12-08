@@ -1,4 +1,4 @@
-import type { StyleWithCssVars } from '../../../utils/cssVars';
+import type { StyleWithCssVars } from '../../../../utils/cssVars';
 import styles from './PiggyBankScene.module.css';
 
 const fallingNotes = [

@@ -65,6 +65,10 @@
   font-weight: 600;
 }
 
+.income {
+  color: var(--color-lime);
+}
+
 .footnote {
   margin-top: auto;
   padding-top: 16px;
