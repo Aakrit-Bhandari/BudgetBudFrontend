@@ -15,9 +15,10 @@ interface MysteryBoxProps {
 /** A closed gift box that pops open to reveal an upcoming feature. */
 export function MysteryBox({ feature, position, isOpen, onToggle }: MysteryBoxProps) {
   const giftStyle: StyleWithCssVars = { animationDelay: `${(position - 1) * 0.45}s` };
+  const status = isOpen ? (feature.underConstruction ? ', under progress' : ', coming soon') : '';
   const accessibleLabel = isOpen
-    ? `${feature.name}, coming soon. Tap to close.`
-    : `Mystery box ${position}. Tap to open.`;
+    ? `${feature.name}${status}. Tap to close.`
+    : `Mystery box ${position}${status}. Tap to open.`;
 
   return (
     <button
@@ -32,7 +33,6 @@ export function MysteryBox({ feature, position, isOpen, onToggle }: MysteryBoxPr
           <Icon name="sparkle" size={44} color="var(--color-lime)" />
           <span className={styles.featureName}>{feature.name}</span>
           <span className={styles.featureDescription}>{feature.description}</span>
-          <span className={styles.comingSoonBadge}>Coming soon</span>
         </span>
       ) : (
         <span className={styles.closedContent}>
@@ -70,6 +70,12 @@ export function MysteryBox({ feature, position, isOpen, onToggle }: MysteryBoxPr
           <span className={styles.hint}>Hint: {feature.hint}</span>
         </span>
       )}
+      {isOpen && feature.underConstruction ? (
+        <span className={styles.progressSection}>
+          <Icon name="construction" size={18} />
+          <span>Under progress</span>
+        </span>
+      ) : null}
     </button>
   );
 }

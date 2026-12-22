@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type IconName = 'bell' | 'clock' | 'check' | 'sparkle' | 'chart';
+export type IconName = 'bell' | 'clock' | 'check' | 'sparkle' | 'chart' | 'construction';
 
 const iconShapes: Record<IconName, ReactNode> = {
   bell: (
@@ -21,6 +21,13 @@ const iconShapes: Record<IconName, ReactNode> = {
     <>
       <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
       <path d="M19 3v4M17 5h4M5 17v4M3 19h4" />
+    </>
+  ),
+  construction: (
+    <>
+      <path d="M3 8h18v6H3z" />
+      <path d="M7 8v6M12 8v6M17 8v6" />
+      <path d="M6 14v5M18 14v5" />
     </>
   ),
 };

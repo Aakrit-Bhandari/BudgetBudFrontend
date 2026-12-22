@@ -1,5 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { addCategoryToBudget, createBudget, createCategory, createTransaction } from '../../api/budgetApi';
+import {
+  addCategoryToBudget,
+  createBudget,
+  createCategory,
+  createTransaction,
+} from '../../api/budgetApi';
 import type { TransactionType } from '../../api/types';
 import { Button } from '../../components/landingPage/ui/Button/Button';
 import { Card } from '../../components/landingPage/ui/Card/Card';
@@ -25,7 +30,12 @@ function errorMessage(error: unknown): string {
   return 'Something went wrong. Try again.';
 }
 
-export function TrackerForms({ selectedBudgetId, selectedBudgetName, categories, onSaved }: TrackerFormsProps) {
+export function TrackerForms({
+  selectedBudgetId,
+  selectedBudgetName,
+  categories,
+  onSaved,
+}: TrackerFormsProps) {
   return (
     <div className={styles.grid}>
       <BudgetForm onSaved={onSaved} />
@@ -45,7 +55,9 @@ function BudgetForm({ onSaved }: { onSaved: TrackerFormsProps['onSaved'] }) {
   const [amount, setAmount] = useState('');
   const [month, setMonth] = useState(String(today.getMonth() + 1));
   const [year, setYear] = useState(String(today.getFullYear()));
-  const [finishDate, setFinishDate] = useState(monthEndInputDate(today.getFullYear(), today.getMonth() + 1));
+  const [finishDate, setFinishDate] = useState(
+    monthEndInputDate(today.getFullYear(), today.getMonth() + 1),
+  );
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
@@ -67,7 +79,11 @@ function BudgetForm({ onSaved }: { onSaved: TrackerFormsProps['onSaved'] }) {
       setError('Month must be between 1 and 12.');
       return;
     }
-    if (!Number.isInteger(parsedYear) || parsedYear < 2000 || parsedYear > 2100) {
+    if (
+      !Number.isInteger(parsedYear) ||
+      parsedYear < 2000 ||
+      parsedYear > 2100
+    ) {
       setError('Enter a year between 2000 and 2100.');
       return;
     }
@@ -102,14 +118,54 @@ function BudgetForm({ onSaved }: { onSaved: TrackerFormsProps['onSaved'] }) {
     <Card>
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <h2 className={styles.title}>New budget</h2>
-        <p className={styles.hint}>One budget per month. Categories can be added after it exists.</p>
-        <TextField id="budget-name" label="Budget name" value={budgetName} placeholder="December Budget" onChange={(event) => setBudgetName(event.target.value)} />
-        <TextField id="budget-amount" label="Amount" type="number" inputMode="decimal" min="0" step="0.01" value={amount} placeholder="2000" onChange={(event) => setAmount(event.target.value)} />
+        <p className={styles.hint}>
+          One budget per month. Categories can be added after it exists.
+        </p>
+        <TextField
+          id="budget-name"
+          label="Budget name"
+          value={budgetName}
+          placeholder="December Budget"
+          onChange={(event) => setBudgetName(event.target.value)}
+        />
+        <TextField
+          id="budget-amount"
+          label="Amount"
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="0.01"
+          value={amount}
+          placeholder="2000"
+          onChange={(event) => setAmount(event.target.value)}
+        />
         <div className={styles.split}>
-          <TextField id="budget-month" label="Month" type="number" min="1" max="12" value={month} onChange={(event) => setMonth(event.target.value)} />
-          <TextField id="budget-year" label="Year" type="number" min="2000" max="2100" value={year} onChange={(event) => setYear(event.target.value)} />
+          <TextField
+            id="budget-month"
+            label="Month"
+            type="number"
+            min="1"
+            max="12"
+            value={month}
+            onChange={(event) => setMonth(event.target.value)}
+          />
+          <TextField
+            id="budget-year"
+            label="Year"
+            type="number"
+            min="2000"
+            max="2100"
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
+          />
         </div>
-        <TextField id="budget-finish" label="Finish date" type="date" value={finishDate} onChange={(event) => setFinishDate(event.target.value)} />
+        <TextField
+          id="budget-finish"
+          label="Finish date"
+          type="date"
+          value={finishDate}
+          onChange={(event) => setFinishDate(event.target.value)}
+        />
         <FormFeedback error={error} message={message} />
         <Button type="submit" className={styles.submit} disabled={pending}>
           {pending ? 'Saving…' : 'Save budget'}
@@ -137,7 +193,9 @@ function CategoryForm({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    const standalone = submitter instanceof HTMLButtonElement && submitter.dataset.action === 'standalone';
+    const standalone =
+      submitter instanceof HTMLButtonElement &&
+      submitter.dataset.action === 'standalone';
     const parsedAmount = Number(amount);
 
     if (name.trim() === '') {
@@ -160,10 +218,16 @@ function CategoryForm({
       const body = { name: name.trim(), totalAllocatedAmount: parsedAmount };
       if (standalone) {
         await createCategory(body);
-        setMessage('Category saved. It can take transactions before it sits on a budget.');
+        setMessage(
+          'Category saved. It can take transactions before it sits on a budget.',
+        );
       } else if (selectedBudgetId != null) {
         await addCategoryToBudget(selectedBudgetId, body);
-        setMessage(selectedBudgetName ? `Added to ${selectedBudgetName}.` : 'Added to this budget.');
+        setMessage(
+          selectedBudgetName
+            ? `Added to ${selectedBudgetName}.`
+            : 'Added to this budget.',
+        );
       }
       setName('');
       setAmount('');
@@ -184,13 +248,39 @@ function CategoryForm({
             ? `Add to ${selectedBudgetName} places the category on that budget. Save on its own keeps it available for transactions.`
             : 'Save a budget to place a category on it. Save on its own keeps it available for transactions.'}
         </p>
-        <TextField id="category-name" label="Name" value={name} placeholder="Groceries" onChange={(event) => setName(event.target.value)} />
-        <TextField id="category-amount" label="Allocated amount" type="number" inputMode="decimal" min="0" step="0.01" value={amount} placeholder="500" onChange={(event) => setAmount(event.target.value)} />
+        <TextField
+          id="category-name"
+          label="Name"
+          value={name}
+          placeholder="Groceries"
+          onChange={(event) => setName(event.target.value)}
+        />
+        <TextField
+          id="category-amount"
+          label="Allocated amount"
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="0.01"
+          value={amount}
+          placeholder="500"
+          onChange={(event) => setAmount(event.target.value)}
+        />
         <FormFeedback error={error} message={message} />
-        <Button type="submit" className={styles.submit} disabled={pending || selectedBudgetId == null}>
+        <Button
+          type="submit"
+          className={styles.submit}
+          disabled={pending || selectedBudgetId == null}
+        >
           {pending ? 'Saving…' : 'Add to this budget'}
         </Button>
-        <Button type="submit" variant="outline" className={styles.submit} data-action="standalone" disabled={pending}>
+        <Button
+          type="submit"
+          variant="outline"
+          className={styles.submit}
+          data-action="standalone"
+          disabled={pending}
+        >
           Save on its own
         </Button>
       </form>
@@ -205,7 +295,9 @@ function TransactionForm({
   categories: CategoryOption[];
   onSaved: TrackerFormsProps['onSaved'];
 }) {
-  const [categoryId, setCategoryId] = useState(categories[0] ? String(categories[0].id) : '');
+  const [categoryId, setCategoryId] = useState(
+    categories[0] ? String(categories[0].id) : '',
+  );
   const [amount, setAmount] = useState('');
   const [description, setDescription] = useState('');
   const [type, setType] = useState<TransactionType>('EXPENSE');
@@ -215,7 +307,8 @@ function TransactionForm({
   const [pending, setPending] = useState(false);
 
   useEffect(() => {
-    if (categories.some((category) => String(category.id) === categoryId)) return;
+    if (categories.some((category) => String(category.id) === categoryId))
+      return;
     setCategoryId(categories[0] ? String(categories[0].id) : '');
   }, [categories, categoryId]);
 
@@ -265,9 +358,14 @@ function TransactionForm({
     <Card>
       <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <h2 className={styles.title}>Transaction</h2>
-        <p className={styles.hint}>Recorded on the category you pick. Spending in that month counts toward the budget total.</p>
+        <p className={styles.hint}>
+          Recorded on the category you pick. Spending in that month counts
+          toward the budget total.
+        </p>
         <div>
-          <label className={styles.label} htmlFor="transaction-category">Category</label>
+          <label className={styles.label} htmlFor="transaction-category">
+            Category
+          </label>
           <select
             id="transaction-category"
             className={styles.select}
@@ -286,20 +384,55 @@ function TransactionForm({
             )}
           </select>
         </div>
-        <TextField id="transaction-amount" label="Amount" type="number" inputMode="decimal" min="0" step="0.01" value={amount} placeholder="45.50" onChange={(event) => setAmount(event.target.value)} />
-        <TextField id="transaction-description" label="Description" value={description} placeholder="Weekly groceries" onChange={(event) => setDescription(event.target.value)} />
+        <TextField
+          id="transaction-amount"
+          label="Amount"
+          type="number"
+          inputMode="decimal"
+          min="0"
+          step="0.01"
+          value={amount}
+          placeholder="45.50"
+          onChange={(event) => setAmount(event.target.value)}
+        />
+        <TextField
+          id="transaction-description"
+          label="Description"
+          value={description}
+          placeholder="Weekly groceries"
+          onChange={(event) => setDescription(event.target.value)}
+        />
         <div className={styles.split}>
           <div>
-            <label className={styles.label} htmlFor="transaction-type">Type</label>
-            <select id="transaction-type" className={styles.select} value={type} onChange={(event) => setType(event.target.value as TransactionType)}>
+            <label className={styles.label} htmlFor="transaction-type">
+              Type
+            </label>
+            <select
+              id="transaction-type"
+              className={styles.select}
+              value={type}
+              onChange={(event) =>
+                setType(event.target.value as TransactionType)
+              }
+            >
               <option value="EXPENSE">Expense</option>
               <option value="INCOME">Income</option>
             </select>
           </div>
-          <TextField id="transaction-date" label="Date" type="date" value={transactionDate} onChange={(event) => setTransactionDate(event.target.value)} />
+          <TextField
+            id="transaction-date"
+            label="Date"
+            type="date"
+            value={transactionDate}
+            onChange={(event) => setTransactionDate(event.target.value)}
+          />
         </div>
         <FormFeedback error={error} message={message} />
-        <Button type="submit" className={styles.submit} disabled={pending || categories.length === 0}>
+        <Button
+          type="submit"
+          className={styles.submit}
+          disabled={pending || categories.length === 0}
+        >
           {pending ? 'Saving…' : 'Save transaction'}
         </Button>
       </form>
@@ -308,7 +441,17 @@ function TransactionForm({
 }
 
 function FormFeedback({ error, message }: { error: string; message: string }) {
-  if (error) return <p className={styles.error} role="alert">{error}</p>;
-  if (message) return <p className={styles.message} role="status">{message}</p>;
+  if (error)
+    return (
+      <p className={styles.error} role="alert">
+        {error}
+      </p>
+    );
+  if (message)
+    return (
+      <p className={styles.message} role="status">
+        {message}
+      </p>
+    );
   return null;
 }

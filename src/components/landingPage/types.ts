@@ -27,7 +27,6 @@ export interface BudgetCategory {
   limit: number;
   spent: number;
   transactions: Transaction[];
-  /** Icons that fly out when the category is tapped. */
   burstIcons: FlyingIconKind[];
 }
 
@@ -42,6 +41,7 @@ export interface UpcomingFeature {
   name: string;
   description: string;
   hint: string;
+  underConstruction: boolean;
 }
 
 export type SummaryHighlightIcon = 'bell' | 'clock' | 'check';

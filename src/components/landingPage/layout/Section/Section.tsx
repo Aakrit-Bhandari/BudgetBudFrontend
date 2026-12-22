@@ -8,7 +8,6 @@ type SectionTone = 'default' | 'raised';
 interface SectionProps {
   id?: string;
   tone?: SectionTone;
-  /** Decorative layer rendered behind the content, such as an illustration. */
   backdrop?: ReactNode;
   children: ReactNode;
 }

@@ -42,10 +42,15 @@ export function getBudgetTotals(budget: Budget) {
   return { limit, spent, percent: getUsagePercent(spent, limit) };
 }
 
-export function getCategoryShare(
-  category: BudgetCategory,
-  budget: Budget,
-): number {
-  const { spent } = getBudgetTotals(budget);
-  return spent > 0 ? Math.round((category.spent / spent) * 100) : 0;
+// export function getCategoryShare(
+//   category: BudgetCategory,
+//   budget: Budget,
+// ): number {
+//   const { limit, spent, percent } = getBudgetTotals(budget);
+//   console.log(spent, limit, percent);
+//   return spent > 0 ? Math.round((category.spent / spent) * 100) : 0;
+// }
+
+export function getCategoryShare(category: BudgetCategory) {
+  return category.limit > 0 ? Math.floor((category.spent / category.limit) * 100) : 0;
 }

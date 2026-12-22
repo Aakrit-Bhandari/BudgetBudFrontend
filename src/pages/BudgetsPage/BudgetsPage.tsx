@@ -1,9 +1,22 @@
+import clsx from 'clsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getBudgetSpent, getDayWise, listBudgets, listCategories } from '../../api/budgetApi';
-import { asNumber, toUiBudgets } from '../../api/mapBudget';
+import {
+  getBudgetSpent,
+  getDayWise,
+  listBudgets,
+  listCategories,
+} from '../../api/budgetApi';
 import { ApiError } from '../../api/client';
-import type { ApiBudget, ApiCategory, BudgetSpent, DayWiseSummary } from '../../api/types';
+import { asNumber, toUiBudgets } from '../../api/mapBudget';
+import type {
+  ApiBudget,
+  ApiCategory,
+  BudgetSpent,
+  DayWiseSummary,
+} from '../../api/types';
 import { useAuth } from '../../auth/AuthContext';
+import { BudgetCalendar } from '../../components/landingPage/budget/BudgetCalendar/BudgetCalendar';
+import { toCalendarBudgets } from '../../components/landingPage/budget/BudgetCalendar/toBandSegments';
 import { BudgetSummaryCard } from '../../components/landingPage/budget/BudgetSummaryCard/BudgetSummaryCard';
 import { BudgetTabs } from '../../components/landingPage/budget/BudgetTabs/BudgetTabs';
 import { TransactionList } from '../../components/landingPage/budget/TransactionList/TransactionList';
@@ -14,13 +27,16 @@ import { PageHeader } from '../../components/landingPage/layout/PageHeader/PageH
 import { Button } from '../../components/landingPage/ui/Button/Button';
 import { Card } from '../../components/landingPage/ui/Card/Card';
 import { Logo } from '../../components/landingPage/ui/Logo/Logo';
-import { LOGIN_HASH } from '../../hooks/useHashRoute';
 import { useBudgetSelection } from '../../hooks/useBudgetSelection';
-import { formatCurrency, formatSignedCurrency, getCategoryShare } from '../../utils/budgetMath';
-import clsx from 'clsx';
+import { LOGIN_HASH } from '../../hooks/useHashRoute';
+import {
+  formatCurrency,
+  formatSignedCurrency,
+  getCategoryShare,
+} from '../../utils/budgetMath';
 import { formatApiDate, monthName, todayInputDate } from '../../utils/dates';
-import { TrackerForms } from './TrackerForms';
 import styles from './BudgetsPage.module.css';
+import { TrackerForms } from './TrackerForms';
 
 /** The signed-in budget tracker: real budgets, categories, transactions and the day summary. */
 export function BudgetsPage() {
@@ -45,9 +61,13 @@ export function BudgetsPage() {
       </Container>
 
       <Container className={styles.content}>
-        {!isReady && <p className={styles.statusLine}>Checking your session…</p>}
+        {!isReady && (
+          <p className={styles.statusLine}>Checking your session…</p>
+        )}
         {isReady && !isAuthenticated && <SignedOutGate />}
-        {isReady && isAuthenticated && <AccountBudgets displayName={user?.userName ?? 'there'} />}
+        {isReady && isAuthenticated && (
+          <AccountBudgets displayName={user?.userName ?? 'there'} />
+        )}
       </Container>
     </div>
   );
@@ -58,7 +78,8 @@ function SignedOutGate() {
     <Card className={styles.gate}>
       <h1 className={styles.gateTitle}>Log in to see your budgets</h1>
       <p className={styles.gateCopy}>
-        Create an account, then add a budget, a category and a transaction. The day summary and the amount spent update from what you save.
+        Create an account, then add a budget, a category and a transaction. The
+        day summary and the amount spent update from what you save.
       </p>
       <Button href={LOGIN_HASH}>Log in</Button>
     </Card>
@@ -79,6 +100,7 @@ function AccountBudgets({ displayName }: { displayName: string }) {
   const [loadError, setLoadError] = useState('');
   const [spentError, setSpentError] = useState('');
   const [dayError, setDayError] = useState('');
+  console.log(apiBudgets, apiCategories);
 
   useEffect(() => {
     let cancelled = false;
@@ -92,12 +114,19 @@ function AccountBudgets({ displayName }: { displayName: string }) {
       })
       .catch((error: unknown) => {
         if (cancelled) return;
-        if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
+        if (
+          error instanceof ApiError &&
+          (error.status === 401 || error.status === 403)
+        ) {
           logoutRef.current();
           window.location.hash = LOGIN_HASH;
           return;
         }
-        setLoadError(error instanceof Error ? error.message : 'Could not load your budgets.');
+        setLoadError(
+          error instanceof Error
+            ? error.message
+            : 'Could not load your budgets.',
+        );
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -107,8 +136,18 @@ function AccountBudgets({ displayName }: { displayName: string }) {
     };
   }, [revision]);
 
-  const uiBudgets = useMemo(() => toUiBudgets(apiBudgets, apiCategories), [apiBudgets, apiCategories]);
-  const { budget, category, budgetIndex, categoryIndex, selectBudget, selectCategory } = useBudgetSelection(uiBudgets);
+  const uiBudgets = useMemo(
+    () => toUiBudgets(apiBudgets, apiCategories),
+    [apiBudgets, apiCategories],
+  );
+  const {
+    budget,
+    category,
+    budgetIndex,
+    categoryIndex,
+    selectBudget,
+    selectCategory,
+  } = useBudgetSelection(uiBudgets);
   const selectedApi = apiBudgets[budgetIndex];
   const selectedBudgetId = selectedApi?.id;
 
@@ -128,7 +167,11 @@ function AccountBudgets({ displayName }: { displayName: string }) {
       .catch((error: unknown) => {
         if (cancelled) return;
         setSpent(null);
-        setSpentError(error instanceof Error ? error.message : 'Could not load the amount spent.');
+        setSpentError(
+          error instanceof Error
+            ? error.message
+            : 'Could not load the amount spent.',
+        );
       });
     return () => {
       cancelled = true;
@@ -146,18 +189,32 @@ function AccountBudgets({ displayName }: { displayName: string }) {
       .catch((error: unknown) => {
         if (cancelled) return;
         setDaySummary(null);
-        setDayError(error instanceof Error ? error.message : 'Could not load this day.');
+        setDayError(
+          error instanceof Error ? error.message : 'Could not load this day.',
+        );
       });
     return () => {
       cancelled = true;
     };
   }, [day, revision]);
 
-  const attachedIds = new Set((selectedApi?.categories ?? []).map((item) => item.id));
+  const calendarYear =
+    selectedApi != null && Number.isInteger(selectedApi.year)
+      ? selectedApi.year
+      : new Date().getFullYear();
+  const calendarBudgets = useMemo(
+    () => toCalendarBudgets(apiBudgets, calendarYear),
+    [apiBudgets, calendarYear],
+  );
+
+  const attachedIds = new Set(
+    (selectedApi?.categories ?? []).map((item) => item.id),
+  );
   const unattached = apiCategories.filter((item) => !attachedIds.has(item.id));
 
   return (
     <>
+      <BudgetCalendar year={calendarYear} budgets={calendarBudgets} />
       <PageHeader
         icon={<Icon name="chart" size={26} />}
         eyebrow={budgetsPageContent.eyebrow}
@@ -165,17 +222,26 @@ function AccountBudgets({ displayName }: { displayName: string }) {
         description={budgetsPageContent.description}
         chips={[
           `Signed in as ${displayName}`,
-          loading ? 'Loading…' : budgetsPageContent.budgetCountLabel(uiBudgets.length),
+          loading
+            ? 'Loading…'
+            : budgetsPageContent.budgetCountLabel(uiBudgets.length),
           budgetsPageContent.hint,
         ]}
       />
 
-      {loadError && <p className={styles.banner} role="alert">{loadError}</p>}
+      {loadError && (
+        <p className={styles.banner} role="alert">
+          {loadError}
+        </p>
+      )}
 
       <TrackerForms
         selectedBudgetId={selectedApi?.id ?? null}
         selectedBudgetName={selectedApi?.budgetName ?? null}
-        categories={apiCategories.map((item) => ({ id: item.id, name: item.name?.trim() || 'Category' }))}
+        categories={apiCategories.map((item) => ({
+          id: item.id,
+          name: item.name?.trim() || 'Category',
+        }))}
         onSaved={(focusDate) => {
           if (focusDate) setDay(focusDate);
           setRevision((value) => value + 1);
@@ -187,31 +253,51 @@ function AccountBudgets({ displayName }: { displayName: string }) {
           <p className={styles.summaryEyebrow}>Budget total</p>
           {selectedApi ? (
             <>
-              <h2 className={styles.summaryTitle}>{selectedApi.budgetName?.trim() || 'Budget'}</h2>
+              <h2 className={styles.summaryTitle}>
+                {selectedApi.budgetName?.trim() || 'Budget'}
+              </h2>
               <p className={styles.summaryMeta}>
-                {monthName(selectedApi.month)} {selectedApi.year} · limit {formatCurrency(asNumber(selectedApi.amount))}
+                {monthName(selectedApi.month)} {selectedApi.year} · limit{' '}
+                {formatCurrency(asNumber(selectedApi.amount))}
               </p>
               {spentError ? (
-                <p className={styles.banner} role="alert">{spentError}</p>
+                <p className={styles.banner} role="alert">
+                  {spentError}
+                </p>
               ) : (
                 <dl className={styles.stats}>
                   <div>
                     <dt>Spent</dt>
-                    <dd>{spent ? formatCurrency(asNumber(spent.spent)) : '…'}</dd>
+                    <dd>
+                      {spent ? formatCurrency(asNumber(spent.spent)) : '…'}
+                    </dd>
                   </div>
                   <div>
                     <dt>Left</dt>
-                    <dd>{spent ? formatSignedCurrency(asNumber(spent.remaining)) : '…'}</dd>
+                    <dd>
+                      {spent
+                        ? formatSignedCurrency(asNumber(spent.remaining))
+                        : '…'}
+                    </dd>
                   </div>
                 </dl>
               )}
             </>
           ) : (
-            <p className={styles.summaryMeta}>{loading ? 'Loading your budgets…' : 'Save a budget to see how much is left.'}</p>
+            <p className={styles.summaryMeta}>
+              {loading
+                ? 'Loading your budgets…'
+                : 'Save a budget to see how much is left.'}
+            </p>
           )}
           {unattached.length > 0 && (
             <p className={styles.summaryMeta}>
-              Not on this budget yet: {unattached.map((item) => item.name?.trim() || 'Category').join(', ')}. Transactions on them still show in the day summary, and spending still counts toward the monthly total.
+              Not on this budget yet:{' '}
+              {unattached
+                .map((item) => item.name?.trim() || 'Category')
+                .join(', ')}
+              . Transactions on them still show in the day summary, and spending
+              still counts toward the monthly total.
             </p>
           )}
         </Card>
@@ -220,15 +306,24 @@ function AccountBudgets({ displayName }: { displayName: string }) {
           <div className={styles.dayHeader}>
             <div>
               <p className={styles.summaryEyebrow}>Day summary</p>
-              <h2 className={styles.summaryTitle}>{formatApiDate(day) || 'Today'}</h2>
+              <h2 className={styles.summaryTitle}>
+                {formatApiDate(day) || 'Today'}
+              </h2>
             </div>
             <label className={styles.dayLabel}>
               Date
-              <input className={styles.dayInput} type="date" value={day} onChange={(event) => setDay(event.target.value)} />
+              <input
+                className={styles.dayInput}
+                type="date"
+                value={day}
+                onChange={(event) => setDay(event.target.value)}
+              />
             </label>
           </div>
           {dayError ? (
-            <p className={styles.banner} role="alert">{dayError}</p>
+            <p className={styles.banner} role="alert">
+              {dayError}
+            </p>
           ) : daySummary ? (
             <>
               <dl className={styles.stats}>
@@ -248,7 +343,9 @@ function AccountBudgets({ displayName }: { displayName: string }) {
               <ul className={styles.dayList}>
                 {(daySummary.transactions ?? []).map((transaction) => (
                   <li key={transaction.id}>
-                    <span>{transaction.description?.trim() || 'Transaction'}</span>
+                    <span>
+                      {transaction.description?.trim() || 'Transaction'}
+                    </span>
                     <span>
                       {transaction.type === 'INCOME' ? '+' : '-'}
                       {formatCurrency(asNumber(transaction.amount))}
@@ -257,7 +354,9 @@ function AccountBudgets({ displayName }: { displayName: string }) {
                 ))}
               </ul>
               {(daySummary.transactions ?? []).length === 0 && (
-                <p className={styles.summaryMeta}>Nothing recorded on this day.</p>
+                <p className={styles.summaryMeta}>
+                  Nothing recorded on this day.
+                </p>
               )}
             </>
           ) : (
@@ -285,13 +384,18 @@ function AccountBudgets({ displayName }: { displayName: string }) {
               <TransactionList
                 categoryName={category.name}
                 transactions={category.transactions}
-                sharePercent={getCategoryShare(category, budget)}
+                // sharePercent={getCategoryShare(category, budget)}
+                sharePercent={getCategoryShare(category)}
                 footnote="Saved on this category."
               />
             ) : (
               <Card className={styles.emptyPanel}>
-                <h3 className={styles.summaryTitle}>No categories on this budget yet</h3>
-                <p className={styles.summaryMeta}>Add one above to see its limit and transactions here.</p>
+                <h3 className={styles.summaryTitle}>
+                  No categories on this budget yet
+                </h3>
+                <p className={styles.summaryMeta}>
+                  Add one above to see its limit and transactions here.
+                </p>
               </Card>
             )}
           </div>
@@ -300,7 +404,9 @@ function AccountBudgets({ displayName }: { displayName: string }) {
         !loading && (
           <Card className={styles.emptyPanel}>
             <h3 className={styles.summaryTitle}>No budgets yet</h3>
-            <p className={styles.summaryMeta}>Save this month’s budget, then add a category and a transaction.</p>
+            <p className={styles.summaryMeta}>
+              Save this month’s budget, then add a category and a transaction.
+            </p>
           </Card>
         )
       )}

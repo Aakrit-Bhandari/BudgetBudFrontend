@@ -1,7 +1,9 @@
 .box {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
   width: 100%;
   min-height: 236px;
   padding: 20px;
@@ -67,14 +69,19 @@
   color: var(--color-text-soft);
 }
 
-.comingSoonBadge {
-  margin-top: 4px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--color-lime);
+.progressSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 200, 87, 0.14);
+  color: var(--color-amber);
   font-size: 13px;
-  font-weight: 600;
-  color: var(--color-page);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 @keyframes giftWobble {
